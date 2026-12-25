@@ -103,7 +103,7 @@ export default function Home() {
 }
 
 function Scene({ project }: { project: Project }) {
-  const live = project.links.find((l) => l.href.includes("vercel.app"));
+  const live = project.links.find((l) => !l.href.includes("github.com"));
   return (
     <article className="scene">
       <div className="hold">
@@ -111,7 +111,7 @@ function Scene({ project }: { project: Project }) {
           <div className="say">
             <h2>{project.name}</h2>
             <p>{project.summary}</p>
-            <p className="small">{project.status}</p>
+            <p className="small">{project.role && `${project.role}. `}{project.status}</p>
             <div className="actions">
               <Link className="btn quiet" href={`/work/${project.slug}`}>Read the story<span className="sr"> of {project.name}</span></Link>
               {live && <a className="btn quiet" href={live.href}>{live.label}</a>}

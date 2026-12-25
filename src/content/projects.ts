@@ -6,6 +6,8 @@ export type Project = {
   /** One line for cards and search results. */
   summary: string;
   status: string;
+  /** My part, for work done in a team or for an employer. */
+  role?: string;
   /** Picture the dots form for this project, on the home page and at the top of its own page. */
   dots?: { src: string; ratio: string; alt: string };
   /** How the screens sit on the home page. */
@@ -27,8 +29,35 @@ const gh = (repo: string) => `https://github.com/faisal03-develop/${repo}`;
 const wide = { width: 1200, height: 750 };
 const app = { width: 1600, height: 1000 };
 const screen = { width: 1440, height: 900 };
+const page = { width: 1374, height: 868 };
 
 export const projects: Project[] = [
+  {
+    slug: "exiqtive",
+    name: "exIQtive",
+    summary: "A platform that helps companies set clear expectations and fair pay. I worked on its backend and on IQ, the AI assistant you can question from inside it.",
+    status: "Live client product.",
+    role: "Backend developer, at ZAPTA Technologies",
+    dots: { src: "/dots/answer.webp", ratio: "8 / 7", alt: "A question and a longer answer in two speech bubbles, drawn in dots" },
+    stack: ["Microservices", "Retrieval-augmented generation (RAG)"],
+    links: [{ label: "Visit exIQtive", href: "https://www.exiqtive.com" }],
+    shots: [
+      { src: "/images/exiqtive-iq.webp", alt: "exIQtive's page about IQ, with a sample request and the assistant's reply", width: 1374, height: 654, caption: "IQ, as exIQtive presents it on its website." },
+      { src: "/images/exiqtive-readiness.webp", alt: "The Readiness screen, with a readiness map and weekly bars for one employee", ...page, caption: "Readiness, one of the platform's eight modules. Picture from its website." },
+      { src: "/images/exiqtive-home.webp", alt: "exIQtive's home page", ...page, caption: "The public home page." },
+    ],
+    facts: [
+      { value: "8", label: "modules on the platform" },
+      { value: "1", label: "assistant working across all of them" },
+    ],
+    flow: ["Someone asks IQ", "Find what is relevant", "Pass it to the model", "Answer inside the platform"],
+    story: [
+      { heading: "The product", text: ["exIQtive covers readiness, knowledge, procedures, performance, pay, bonuses, engagement and rituals. Each is a module in one platform, so what a company knows about its work is spread across many screens."] },
+      { heading: "An assistant that looks things up", text: ["I implemented the AI IQ microservices and connected them to the rest of the platform. IQ is a chatbot built on retrieval: it finds the relevant material first and answers from that, so people can ask a question instead of searching module by module."] },
+      { heading: "Backend work across the platform", text: ["Beyond IQ, I worked as a backend developer on many of the platform's features."] },
+    ],
+    limits: ["exIQtive belongs to Kish & Partners Consulting. I worked on it through ZAPTA Technologies and did not build all of it.", "The code is private, so the pictures here come from the public website."],
+  },
   {
     slug: "trendpilot-ai",
     name: "TrendPilot AI",
@@ -89,6 +118,27 @@ export const projects: Project[] = [
       "LinkedIn and Instagram need approved app access before live post statistics can be shown. Until then the app says a figure is unavailable instead of estimating it.",
       "Payments are laid out in the code but no payment provider is connected.",
     ],
+  },
+  {
+    slug: "dentalook",
+    name: "Dentalook",
+    summary: "Software for a Canadian dental group, including a leave portal for its providers and its marketing platform. I worked on the front end and the back end.",
+    status: "Client work. Public website online.",
+    role: "Full-stack developer, at ZAPTA Technologies",
+    dots: { src: "/dots/tooth.webp", ratio: "4 / 5", alt: "A tooth drawn in pale blue dots" },
+    stack: [],
+    links: [{ label: "Visit Dentalook", href: "https://dentalook.ca" }],
+    shots: [{ src: "/images/dentalook-home.webp", alt: "Dentalook's home page with two dental professionals", ...page, caption: "Dentalook's public website." }],
+    facts: [
+      { value: "2", label: "projects: the provider leave portal and the marketing platform" },
+      { value: "Both", label: "ends of the code, front and back" },
+    ],
+    story: [
+      { heading: "The client", text: ["Dentalook is a dentist-led group that partners with dental practices in Canada and takes on the running of the business, so dentists can concentrate on patients."] },
+      { heading: "Provider leave portal", text: ["A portal for the group's providers and their leave. I worked on the screens people use and the server code behind them."] },
+      { heading: "Marketing platform", text: ["I also worked on Dentalook's dental marketing platform, again on both the front end and the back end."] },
+    ],
+    limits: ["This was client work through ZAPTA Technologies. The code is private and the portal's screens are not shown here."],
   },
   {
     slug: "mayo-japan",

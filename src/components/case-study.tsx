@@ -58,13 +58,14 @@ export function CaseStudy({ project }: { project: Project }) {
                 </section>
               )}
               <section>
-                <h2>What it does not do</h2>
+                <h2>{project.role ? "Good to know" : "What it does not do"}</h2>
                 <ul>{project.limits.map((l) => <li key={l}>{l}</li>)}</ul>
               </section>
             </div>
             <aside>
               <h2>Status</h2><p>{project.status}</p>
-              <h2>Built with</h2><ul className="plain">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+              {project.role && <><h2>My role</h2><p>{project.role}</p></>}
+              {project.stack.length > 0 && <><h2>Built with</h2><ul className="plain">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul></>}
             </aside>
           </div>
           {others.length > 0 && <div className="pair">{others.map((s) => <Figure key={s.src} shot={s} />)}</div>}
